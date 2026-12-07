@@ -43,7 +43,7 @@ Night: dark counts plus Earth thermal (Planck) emission and moonlight through
 the filter $\Delta\lambda$ and field of view $\theta_\text{FOV}$:
 
 ```math
-r_\text{night}=C_D+\frac{1}{2}\eta_a\eta_m\left[\pi I_{BB}(\lambda)R_A^2\theta_\text{FOV}^2+N_M\right]\Delta\lambda \qquad\text{(Eqs. 29--30)}
+r_{\mathrm{night}} = C_D + \frac{1}{2}\,\eta_a\,\eta_m\left[\pi\, I_{BB}(\lambda)\, R_A^{2}\,\theta_{\mathrm{FOV}}^{2} + N_M\right]\Delta\lambda \qquad \text{(Eqs. 29–30)}
 ```
 
 Day replaces the bracket with sunlit-Earth radiance $N_D$ (Eqs. 56–57).
@@ -76,7 +76,7 @@ $P_{sp}(0)=e^{-r t_g}$, the Hamming-weight construction (Eqs. 33–38) gives
 $P_{G0,1,2}$ and $P_{D0,1,2}$, and
 
 ```math
-\eta = 4P_M(1,0,1,0),\qquad P_S=\frac{P_{G2}(P_{D0}+2P_{D1}+P_{D2})}{P_M} \qquad\text{(Eqs. 39--42)}
+\eta = 4P_M(1,0,1,0),\qquad P_S=\frac{P_{G2}(P_{D0}+2P_{D1}+P_{D2})}{P_M} \qquad\text{(Eqs. 39–42)}
 ```
 
 ```math
