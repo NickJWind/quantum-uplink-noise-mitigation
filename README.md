@@ -3,6 +3,7 @@
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2019b%2B-orange)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![tests](https://github.com/NickJWind/quantum-uplink-noise-mitigation/actions/workflows/tests.yml/badge.svg)
 
 Simulation code for my UNSW Quantum Engineering honours thesis,
 **[Noise Mitigation Strategies for Satellite Quantum Uplinks](docs/thesis.pdf)**
