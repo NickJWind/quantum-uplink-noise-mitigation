@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis it accompanies."
+title: "Noise Mitigation Strategies for Satellite Quantum Uplinks"
+authors:
+  - family-names: Wind
+    given-names: Nicholas
+type: software
+version: 1.0.0
+date-released: 2025-11-19
+license: MIT
+preferred-citation:
+  type: thesis
+  title: "Noise Mitigation Strategies for Satellite Quantum Uplinks"
+  authors:
+    - family-names: Wind
+      given-names: Nicholas
+  thesis-type: "Bachelor of Engineering (Honours) thesis, Quantum Engineering"
+  institution:
+    name: "School of Electrical Engineering and Telecommunications, UNSW Sydney"
+  year: 2025

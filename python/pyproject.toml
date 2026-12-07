@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uplink"
+version = "1.0.0"
+description = "Receiver-side noise mitigation (adaptive gating, matched filtering) for satellite quantum uplinks"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Nicholas Wind" }]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "matplotlib>=3.5"]
+
+[tool.setuptools]
+packages = ["uplink"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
