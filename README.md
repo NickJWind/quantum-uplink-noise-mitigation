@@ -1,7 +1,7 @@
 # Noise Mitigation for Satellite Quantum Uplinks
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2019b%2B-orange)
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 Simulation code for my UNSW Quantum Engineering honours thesis,

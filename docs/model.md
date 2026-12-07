@@ -1,14 +1,11 @@
-# Model reference
-
-How each equation in the thesis maps to the code. Equation numbers refer to
-[the thesis](thesis.pdf). All quantities are SI; times are in seconds.
-
 ## 1. Geometry
 
 Satellite at altitude $h$, equidistant from two ground stations a distance $D_G$
 apart (geocentric half-angle $\alpha = D_G / 2E_R$).
 
-$$z(h,\theta)=\sqrt{h^2+2hE_R+E_R^2\cos^2\theta}-E_R\cos\theta \qquad\text{(Eq. 20)}$$
+```math
+z(h,\theta)=\sqrt{h^2+2hE_R+E_R^2\cos^2\theta}-E_R\cos\theta \qquad\text{(Eq. 20)}
+```
 
 | Code | MATLAB | Python |
 |---|---|---|
@@ -19,19 +16,25 @@ $$z(h,\theta)=\sqrt{h^2+2hE_R+E_R^2\cos^2\theta}-E_R\cos\theta \qquad\text{(Eq. 
 
 Long-term spot size from diffraction and turbulence-induced beam wander:
 
-$$w^2 = w_0^2\left[1+\left(\frac{z\lambda}{\pi w_0^2}\right)^2\right] + 2\left(\frac{\lambda z}{\pi\kappa_0}\right)^2,\qquad
-\kappa_0=\left[1.46\left(\tfrac{2\pi}{\lambda}\right)^2\sec\theta\,C_w\right]^{-3/5} \qquad\text{(Eq. 23)}$$
+```math
+w^2 = w_0^2\left[1+\left(\frac{z\lambda}{\pi w_0^2}\right)^2\right] + 2\left(\frac{\lambda z}{\pi\kappa_0}\right)^2,\qquad
+\kappa_0=\left[1.46\left(\frac{2\pi}{\lambda}\right)^2\sec\theta\, C_w\right]^{-3/5} \qquad\text{(Eq. 23)}
+```
 
 Aperture coupling with pointing ($\sigma_{pt}=10^{-6}z$) and tracking error:
 
-$$\eta_w = 1-\exp\!\left(-\frac{2R_A^2}{w^2+\sigma_{pt}^2+\sigma_{tr}^2}\right) \qquad\text{(Eq. 24)}$$
+```math
+\eta_w = 1-\exp\left(-\frac{2R_A^2}{w^2+\sigma_{pt}^2+\sigma_{tr}^2}\right) \qquad\text{(Eq. 24)}
+```
 
 Atmospheric extinction along the curved path:
 
-$$\eta_a=\exp\!\left[-\alpha_0\int_0^{z}e^{-h(y,\theta)/\tilde h}\,dy\right] \qquad\text{(Eq. 25)}$$
+```math
+\eta_a=\exp\left[-\alpha_0\int_0^{z}e^{-h(y,\theta)/\tilde h}\, dy\right] \qquad\text{(Eq. 25)}
+```
 
 Code: `uplink.channelEfficiency` / `channel_efficiency` returns
-$\eta_w\,\eta_a\,\eta_m\,\eta_\text{eng}$ ($\eta_\text{eng}=1$ except in the
+$\eta_w \eta_a \eta_m \eta_\text{eng}$ ($\eta_\text{eng}=1$ except in the
 Appendix B optimised preset).
 
 ## 3. Background
@@ -39,7 +42,9 @@ Appendix B optimised preset).
 Night: dark counts plus Earth thermal (Planck) emission and moonlight through
 the filter $\Delta\lambda$ and field of view $\theta_\text{FOV}$:
 
-$$r_\text{night}=C_D+\tfrac12\eta_a\eta_m\left[\pi I_{BB}(\lambda)R_A^2\theta_\text{FOV}^2+N_M\right]\Delta\lambda \qquad\text{(Eqs. 29–30)}$$
+```math
+r_\text{night}=C_D+\frac{1}{2}\eta_a\eta_m\left[\pi I_{BB}(\lambda)R_A^2\theta_\text{FOV}^2+N_M\right]\Delta\lambda \qquad\text{(Eqs. 29--30)}
+```
 
 Day replaces the bracket with sunlit-Earth radiance $N_D$ (Eqs. 56–57).
 Code: `uplink.backgroundRate` / `background_rate`.
@@ -49,12 +54,16 @@ Code: `uplink.backgroundRate` / `background_rate`.
 Both photons have Gaussian temporal densities of width $\sigma_t$; photon B is
 delayed by $\Delta t = 3$ ns. The fraction inside a gate $[t_\text{min},t_\text{max}]$:
 
-$$P_{gw}=\tfrac12\left[\operatorname{erf}\frac{t_\text{max}-\mu}{\sqrt2\sigma_t}-\operatorname{erf}\frac{t_\text{min}-\mu}{\sqrt2\sigma_t}\right] \qquad\text{(Eq. 27)}$$
+```math
+P_{gw}=\frac{1}{2}\left[\mathrm{erf}\left(\frac{t_\text{max}-\mu}{\sqrt{2}\sigma_t}\right)-\mathrm{erf}\left(\frac{t_\text{min}-\mu}{\sqrt{2}\sigma_t}\right)\right] \qquad\text{(Eq. 27)}
+```
 
 The mode overlap $\gamma=\left|\int_\text{gate}\psi_1\psi_2^*\right|^2$ also has
 a closed form (the product of two Gaussians is a Gaussian centred at $\Delta t/2$):
 
-$$\sqrt{\gamma}=e^{-\Delta t^2/8\sigma_t^2}\;P_{gw}(\mu=\Delta t/2)$$
+```math
+\sqrt{\gamma}=e^{-\Delta t^2/8\sigma_t^2}\; P_{gw}(\mu=\Delta t/2)
+```
 
 The original scripts integrated these numerically with a 2000-step trapezoid
 rule. The closed form is exact; the test suite checks the two agree.
@@ -66,9 +75,13 @@ With single-arm efficiencies $\eta_i=\eta_\text{ch}P_{gw,i}$ and
 $P_{sp}(0)=e^{-r t_g}$, the Hamming-weight construction (Eqs. 33–38) gives
 $P_{G0,1,2}$ and $P_{D0,1,2}$, and
 
-$$\eta = 4P_M(1,0,1,0),\qquad P_S=\frac{P_{G2}(P_{D0}+2P_{D1}+P_{D2})}{P_M} \qquad\text{(Eqs. 39–42)}$$
+```math
+\eta = 4P_M(1,0,1,0),\qquad P_S=\frac{P_{G2}(P_{D0}+2P_{D1}+P_{D2})}{P_M} \qquad\text{(Eqs. 39--42)}
+```
 
-$$F_{ic}=\frac12+\frac{\gamma}{2P_{gw1}P_{gw2}},\qquad F=P_S F_{ic}+(1-P_S)\tfrac14 \qquad\text{(Eqs. 41, 43)}$$
+```math
+F_{ic}=\frac{1}{2}+\frac{\gamma}{2P_{gw1}P_{gw2}},\qquad F=P_S F_{ic}+(1-P_S)\frac{1}{4} \qquad\text{(Eqs. 41, 43)}
+```
 
 Code: `uplink.coincidenceStatistics`, `uplink.evaluate` (`coincidence_statistics`, `evaluate`).
 
@@ -76,14 +89,14 @@ Code: `uplink.coincidenceStatistics`, `uplink.evaluate` (`coincidence_statistics
 
 `uplink.adaptiveGating` / `run_adaptive_gating`. Per block:
 
-1. **Probe & hill-climb** – Poisson counts in two 12 ns mini-gates at $c\pm5$ ns;
+1. **Probe & hill-climb**: Poisson counts in two 12 ns mini-gates at $c\pm5$ ns;
    move the centre towards the larger count (Eqs. 44–45).
-2. **Rescue scan** – evaluate 12 ns gates at offsets $-20\ldots20$ ns; snap 70 %
+2. **Rescue scan**: evaluate 12 ns gates at offsets $-20$ to $20$ ns; snap 70 %
    of the way to the feasible ($F\ge F_\text{min}$) one with the highest $\eta$ (Eq. 46).
-3. **Width selection** – scan candidate widths in ascending order and keep the
+3. **Width selection**: scan candidate widths in ascending order and keep the
    *widest* that still meets $F_\text{min}$, which maximises success probability (Eq. 47).
-4. **Smooth & clamp** – $w_k=(1-\beta)w_{k-1}+\beta w^\star$, $\beta=0.3$,
-   $\sigma_t\le w\le250$ ns (Eq. 48).
+4. **Smooth & clamp**: $w_k=(1-\beta)w_{k-1}+\beta w^\star$, $\beta=0.3$,
+   $\sigma_t\le w\le 250$ ns (Eq. 48).
 
 All hyperparameters (Table 3.2) are options of the function.
 
@@ -94,14 +107,21 @@ All hyperparameters (Table 3.2) are options of the function.
 - signal mode is not truncated ($P_{gw}=1$);
 - background integrates over the hardware gate $T_{gw}=40$ ns for $\eta$, and over
   $\kappa\sigma_t$ for the fidelity statistic $P_S$ (Eq. 52);
-- residual timing error $\delta$ lowers the intrinsic fidelity
-  $F_{ic}=\tfrac12+\tfrac12e^{-\delta^2/4\sigma_t^2}$ (Eq. 53).
+- residual timing error $\delta$ lowers the intrinsic fidelity (Eq. 53):
+
+```math
+F_{ic}=\frac{1}{2}+\frac{1}{2}e^{-\delta^2/4\sigma_t^2}
+```
 
 The timing estimate itself comes from `uplink.estimateArrival` / `estimate_arrival`,
 a coarse (5 ns) then fine (0.5 ns) search for the peak of
-$y(\tau)=\left|\sum_i\psi(t_i-\tau)\right|^2$ over detected time tags (Eqs. 50–51).
-The thesis results use $\delta=0$; `reproduceMatchedFiltering.m` shows the
-effect of a realistic estimate.
+
+```math
+y(\tau)=\left|\sum_i\psi(t_i-\tau)\right|^2
+```
+
+over detected time tags (Eqs. 50–51). The thesis results use $\delta=0$;
+`reproduceMatchedFiltering.m` shows the effect of a realistic estimate.
 
 ## Parameters (Table 3.1)
 
