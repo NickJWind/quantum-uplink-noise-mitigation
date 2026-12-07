@@ -11,8 +11,8 @@ Simulation code for my UNSW Quantum Engineering honours thesis,
 Satellite links are the only realistic route to global quantum key distribution,
 because optical fibre loses about 0.2 dB/km. **Uplinks**, where entangled photons are
 sent *up* from ground stations to a satellite, keep the quantum source on the ground
-and the payload simple. The cost is that the beam crosses the thickest, most turbulent
-air first, and stray background photons swamp the few signal photons that arrive.
+and the payload (satellite) simple. The cost is that the beam crosses the thickest, most turbulent
+air first, and stray background photons crowd the few signal photons that arrive.
 
 This project implements a validated analytical model of a dual-station uplink and uses
 it to test two **receiver-side, software-only** fixes that need no new hardware:
@@ -26,7 +26,7 @@ it to test two **receiver-side, software-only** fixes that need no new hardware:
   <img src="docs/figures/matched_vs_baseline.png" width="95%" alt="Matched filtering vs fixed gate across LEO altitudes">
 </p>
 
-*Matched filtering (solid) lifts fidelity well above the fixed-gate baseline (dashed) for
+*Matched filtering (solid) raises fidelity well above the fixed-gate baseline (dashed) for
 every ground-station separation, extending the F ≥ 0.90 range from ~600 km to ~1300 km
 altitude for D_G = 300 km. Success probability is unchanged or slightly higher.*
 
@@ -155,9 +155,8 @@ The analytical framework of Srikara et al. combines
   (to < 10⁻⁴, limited by the original's numerical integration).
 - **Thesis numbers.** Tables 4.1 and 4.2, the baseline operating point and the Appendix
   A/B values are all asserted in both the MATLAB and Python test suites.
-- **Physics checks.** Wider gates raise η and lower F; background scales with étendue;
-  timing error degrades matched-filter fidelity; the arrival-time estimator recovers
-  known offsets.
+- **Physics checks.** Wider gates raise η and lower F, timing error degrades matched-filter fidelity, 
+  the arrival-time estimator recovers known offsets.
 - **Continuous integration.** GitHub Actions runs both suites on every push
   (`.github/workflows/tests.yml`).
 
